@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>BlockyBlast</title>
+<style>
+:root{color-scheme:light;--bg:#f4f8f5;--panel:#fff;--panel2:#f0f5f2;--text:#24352d;--muted:#718078;--accent:#39c878;--cell:#edf2ef;--line:#dce6df;--danger:#e66b78}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#d9f7e6 0 8%,transparent 28%),radial-gradient(circle at 92% 20%,#e4e9ff 0 9%,transparent 27%),radial-gradient(circle at 70% 92%,#fff0d9 0 8%,transparent 25%),#f7faf8;color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;justify-content:center;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:190px;height:190px;border:1px solid #dcefe3;border-radius:42px;transform:rotate(28deg);pointer-events:none;z-index:-1}body:before{top:12%;left:-115px}body:after{right:-125px;bottom:8%;width:230px;height:230px}
+button{font:inherit;touch-action:manipulation}.app{width:min(100%,520px);min-height:100vh;padding:20px 16px 28px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;justify-content:flex-end;min-height:42px}.logo{font-size:clamp(32px,9vw,44px);font-weight:950;letter-spacing:-1.8px;color:#263c31;text-shadow:0 3px 0 #d9f3e3}.logo span{color:#28b96a}.header-logo{display:none}
+.iconbtn,.secondary,.primary{border:1px solid #dce8df;border-radius:14px;padding:12px 16px;color:var(--text);background:#fff;font-weight:750;cursor:pointer;transition:background .13s,border-color .13s,transform .13s,box-shadow .13s;box-shadow:0 3px 10px #294a3510}
+.primary{background:#fff;color:#269b5b;border-color:#dce8df;box-shadow:0 3px 10px #294a3510}.primary:active,.secondary:active,.iconbtn:active,.menu button:active{background:#27b969!important;color:#fff!important;border-color:#27b969!important;transform:translateY(1px);box-shadow:0 1px 0 #1b9853}
+.login-card{width:100%;max-width:390px;margin:0 auto;padding:22px 18px}.login-card h2{text-align:center;margin:0 0 8px;font-size:22px}.login-card p{color:var(--muted);font-size:13px;line-height:1.5;text-align:center}.login-field{display:grid;gap:7px;margin:15px 0}.login-field label{font-size:13px;font-weight:750}.login-field input{width:100%;min-height:48px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}.login-field input:focus-visible{border-color:#39c878;box-shadow:0 0 0 3px #39c87824}.login-error{min-height:20px;color:#d34d5c;font-size:13px;text-align:center;font-weight:700}.account-card{display:grid;justify-items:start;align-content:center;gap:4px;align-self:flex-start;width:max-content;max-width:min(100%,210px);padding:9px 13px;background:#fff;border:1px solid #e0e9e2;border-radius:14px;font-weight:800;box-shadow:0 3px 10px #294a3508}.account-card small{display:block;color:var(--muted);font-size:10px;font-weight:650}.account-card strong{display:block;overflow-wrap:anywhere}.lobby-account-name{max-width:180px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lobby-account-coins{font-size:13px;color:#a87912;font-weight:850}.game-account{display:grid;gap:1px;min-width:0}.game-account strong{font-size:12px;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.screen{display:none;flex:1;flex-direction:column;gap:16px}.screen.active{display:flex}.hero{margin:auto 0;text-align:center;padding:28px 8px}#loginScreen{justify-content:center;gap:20px}#loginScreen .hero{margin:0;padding:8px 8px 2px}#loginScreen .login-card{margin:0 auto 8px}#homeScreen .hero{transform:translateY(-18px)}.hero .mark{display:none}.hero h1{display:block;margin:0 0 14px;font-size:clamp(34px,9vw,46px);font-weight:950;letter-spacing:-1.8px;color:#263c31;text-shadow:0 3px 0 #d9f3e3}.hero h1 span{color:#28b96a}.hero p{color:var(--muted);line-height:1.55;margin:0 auto;max-width:310px}
+.menu{display:grid;gap:12px;margin-top:0}.menu button{padding:17px;font-size:17px}.card{background:#ffffffdf;border:1px solid #e0eae3;border-radius:20px;padding:16px;box-shadow:0 12px 30px #315b4010}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#fff;border:1px solid #e4ece6;border-radius:12px;padding:7px;text-align:center;box-shadow:0 3px 10px #294a3508}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:clamp(22px,6vw,28px);line-height:1.08;font-weight:900;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:#2eaa67}
+.gamehead{display:flex;align-items:center;justify-content:space-between;gap:10px}.gamehead h2{margin:0;font-size:20px}.game-toolbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.game-toolbar h2{text-align:center;white-space:nowrap}.game-logo{font-size:clamp(22px,6vw,28px);font-weight:950;letter-spacing:-.9px;color:#263c31;text-shadow:0 2px 0 #d9f3e3}.game-logo span{color:#28b96a}.game-home{justify-self:end;width:44px;height:44px;padding:8px;font-size:23px;color:#269b5b}.setting-toolbar,.exchange-toolbar{grid-template-columns:44px minmax(0,1fr) 44px}.header-home{justify-self:start;width:44px;height:44px;padding:8px;font-size:23px;color:#269b5b}.setting-title{color:#28b96a}.exchange-title{color:#258bd8}.exchange-toolbar>span{min-width:44px}.coin-pill{display:inline-flex;align-items:center;justify-self:start;gap:6px;min-height:42px;padding:7px 12px;background:#fff;border:1px solid #e0e9e2;border-radius:14px;color:#8a6414;font-weight:850;box-shadow:0 3px 10px #294a3508;font-variant-numeric:tabular-nums}.coin-pill strong{color:#a87912}.exchange-shortcut{justify-self:end;min-width:44px;min-height:44px;padding:8px;font-size:21px;color:#269b5b}.exchange-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.balance-box{background:#f4f8f5;border:1px solid #e0e9e2;border-radius:14px;padding:12px;text-align:center}.balance-box small{display:block;color:var(--muted);font-size:12px}.balance-box strong{display:block;margin-top:4px;font-size:clamp(21px,5vw,27px);font-weight:900;font-variant-numeric:tabular-nums}.exchange-options{display:grid;gap:10px}.exchange-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:#fff;border:1px solid #e0e9e2;border-radius:15px;box-shadow:0 3px 10px #294a3508}.exchange-option .rate{display:flex;flex-direction:column;gap:3px}.exchange-option .rate strong{font-size:16px}.exchange-option .rate small{color:var(--muted);font-size:12px}.exchange-option button{min-width:108px;min-height:42px;padding:9px 12px}.exchange-option button:disabled{opacity:.45;cursor:not-allowed}.exchange-status{min-height:22px;margin:0;text-align:center;color:#269b5b;font-size:13px;font-weight:700}.board{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:3px;padding:6px;background:#fff;border:1px solid #dce7df;border-radius:14px;box-shadow:0 8px 24px #294a350d;touch-action:none}
+.cell{appearance:none;border:1px solid #e3ebe5;background:#f4f7f5;border-radius:4px;min-width:0;min-height:0;padding:0;transition:background .08s,border-color .08s}.cell.filled{background:var(--c,#62d7bf);border:1px solid color-mix(in srgb,var(--c,#62d7bf),#718078 20%);box-shadow:none}.cell.hint{outline:1px solid #39c878;outline-offset:-1px;background:#dff8e9}.cell.invalid{background:#ffe0e4;border-color:#e9a0a9}.cell.preview-good{background:#dff8e9!important;border:1px solid #39c878!important;outline:1px solid #39c878;outline-offset:-1px}.cell.preview-bad{background:#ffe0e4!important;border:1px solid #e9a0a9!important;outline:1px solid #e9a0a9;outline-offset:-1px}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}.piece-slot{height:105px;display:grid;place-items:center;background:#fff;border:1px solid #e0e9e2;border-radius:14px;cursor:grab;touch-action:none;box-shadow:0 4px 12px #294a3509}.piece-slot:active{background:#e6f9ed;border-color:#39c878;cursor:grabbing}.piece-slot.selected{border:1px solid #39c878;background:#eaf9ef}.piece{display:grid;gap:3px;justify-content:center;align-content:center;pointer-events:none}.piece-dot{width:clamp(13px,4vw,19px);aspect-ratio:1;border-radius:3px;background:var(--piece-color,#69cfa0);border:1px solid color-mix(in srgb,var(--piece-color,#69cfa0),#718078 18%)}.piece-slot:disabled{opacity:.22;cursor:default}
+.floating-piece{position:fixed;z-index:20;pointer-events:none;opacity:.94;filter:drop-shadow(0 5px 6px #203b2b30);transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) translate(calc(-1 * var(--drag-anchor-x,0px)),calc(-1 * var(--drag-anchor-y,0px)));display:grid;justify-content:center;align-content:center;will-change:transform;contain:layout style}.floating-piece .piece-dot{width:var(--drag-cell-width,clamp(18px,5vw,24px));height:var(--drag-cell-height,var(--drag-cell-width,clamp(18px,5vw,24px)));border-radius:4px}.floating-piece.invalid{opacity:.42;filter:brightness(.68) saturate(.65) drop-shadow(0 4px 5px #203b2b24)}.layer-pop{position:absolute;left:50%;top:50%;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:132px;padding:13px 22px;background:transparent;border:0;border-radius:0;color:inherit;text-align:center;box-shadow:none;pointer-events:none;transform:translate(-50%,-50%);animation:layer-pop-in 1.35s ease both}.layer-pop strong{font-size:clamp(25px,6vw,33px);line-height:1.05;font-weight:950;letter-spacing:.2px;color:var(--pop-color,#20a85b);-webkit-text-stroke:.55px #173b2b;text-shadow:0 1px 2px #173b2b80}.layer-pop span{font-size:clamp(21px,5vw,26px);line-height:1.1;font-weight:950;font-variant-numeric:tabular-nums;color:var(--pop-number-color,#fff);-webkit-text-stroke:.55px #173b2b;text-shadow:0 1px 2px #173b2b80}@keyframes layer-pop-in{0%{opacity:0;scale:.72}12%,72%{opacity:1;scale:1}100%{opacity:0;scale:1.04}}.hinttext{text-align:center;color:var(--muted);font-size:13px;margin:0;min-height:20px}.overlay{position:fixed;inset:0;background:#20372a55;display:none;place-items:center;padding:20px;z-index:25}.overlay.show{display:grid}.dialog{width:min(100%,360px);text-align:center;background:#fff;border:1px solid #dce8df;border-radius:22px;padding:24px;box-shadow:0 20px 50px #1c3c2940}.dialog h2{margin-top:0}.dialog p{color:var(--muted)}
+.settingrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e5ece7}.settingrow:last-child{border:0}select{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}.note{color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:360px){.app{padding:14px 10px}.board{gap:2px;padding:4px}.piece-slot{height:88px}.piece-dot{width:13px}}
+
+/* Revisi UI login dan lobby */
+#loginScreen{gap:16px;padding-top:clamp(8px,3vh,24px);padding-bottom:clamp(8px,3vh,24px)}
+#loginScreen .hero{padding:4px 8px 0}
+#loginScreen .hero h1{font-size:clamp(32px,8vw,40px);margin-bottom:0}
+.login-card{max-width:400px;padding:24px 20px;border-radius:22px;box-shadow:0 14px 34px #315b4018}
+.login-card h2{font-size:21px;letter-spacing:-.35px}
+.login-card>p{margin:0 auto 18px;max-width:290px}
+.login-field{gap:8px;margin:14px 0}
+.login-field label{color:#405449;font-size:13px}
+.login-field input{min-height:50px;border-radius:13px;background:#fbfdfb}
+#loginSubmit{min-height:48px;margin-top:4px}
+.login-error{margin:8px 0 4px;min-height:18px}
+#homeScreen>.account-card{width:max-content;max-width:min(100%,210px);min-width:0;justify-self:start;align-self:flex-start;padding:10px 13px;gap:3px}
+#homeScreen .account-heading{display:block;color:var(--muted);font-size:11px;font-weight:750;line-height:1.25}
+#homeScreen .lobby-account-name{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;line-height:1.35;font-size:14px}
+#homeScreen .lobby-account-coins{display:flex;align-items:center;gap:5px;line-height:1.3;white-space:nowrap;font-size:12px;color:#a87912;font-weight:850}#homeScreen .lobby-coin-icon{display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1}#homeScreen .lobby-account-coins strong{display:inline;font-size:12px;color:#a87912;font-weight:900;font-variant-numeric:tabular-nums}
+#homeScreen .hero{transform:translateY(-30px)}
+@media(max-height:680px){#loginScreen{gap:10px}#loginScreen .login-card{padding:18px 16px}#loginScreen .login-field{margin:10px 0}}
+</style>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+<main class="app">
+<section class="screen active" id="loginScreen">
+  <div class="hero"><h1>Blocky<span> Blast</span></h1></div>
+  <div class="card login-card">
+    <h2>Login Profil Ruang Mabar</h2>
+    <p>Masuk menggunakan akun PRM yang sudah kamu miliki. Password minimal 8 karakter.</p>
+    <form id="loginForm">
+      <div class="login-field"><label for="loginUsername">Username PRM</label><input id="loginUsername" name="username" autocomplete="username" maxlength="64" required placeholder="Masukkan username"></div>
+      <div class="login-field"><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Minimal 8 karakter"></div>
+      <p class="login-error" id="loginError" role="alert" aria-live="polite"></p>
+      <button class="primary" id="loginSubmit" type="submit" style="width:100%">Masuk</button>
+    </form>
+  </div>
+</section>
+<section class="screen" id="homeScreen">
+  <div class="account-card"><div class="account-heading">Akun Blocky Blast</div><div class="lobby-account-name" id="lobbyAccountName">-</div><div class="lobby-account-coins"><span class="lobby-coin-icon" aria-hidden="true">🪙</span><span>Koin</span><strong id="lobbyCoinBalance">0</strong></div></div>
+  <div class="hero">
+    <h1>Blocky<span> Blast</span></h1>
+    <div class="menu">
+      <button class="primary" id="startBtn">Mulai Permainan</button>
+      <button class="secondary" id="settingsBtn">Setting</button>
+      <button class="secondary" id="exchangeBtn">Penukaran</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="gameScreen">
+  <div class="gamehead game-toolbar"><div class="coin-pill" aria-label="Saldo koin">🪙 <strong id="coinBalance">0</strong></div><h2 class="game-logo">Blocky<span> Blast</span></h2><button class="iconbtn game-home" id="gameHomeBtn" aria-label="Kembali ke lobby" title="Kembali ke lobby">⌂</button></div>
+  <div class="stats"><div class="stat"><small>SKOR</small><strong id="score">0</strong></div><div class="stat"><small>HIGH SCORE</small><strong id="best">0</strong></div></div>
+  <div class="board" id="board" role="grid" aria-label="Papan permainan 9 kali 9"></div>
+  <div class="pieces" id="pieces"></div>
+  <p class="hinttext" id="hint">Seret blok dari bawah ke papan, lalu lepaskan di posisi yang cocok.</p>
+</section>
+
+<section class="screen" id="settingsScreen">
+  <div class="gamehead game-toolbar setting-toolbar"><button class="iconbtn header-home" data-home aria-label="Kembali ke lobby" title="Kembali ke lobby">⌂</button><h2 class="setting-title">Setting</h2><span aria-hidden="true"></span></div>
+  <div class="card">
+    <div class="settingrow"><span>Efek suara</span><select id="soundSetting"><option value="on">Aktif</option><option value="off">Mati</option></select></div>
+    <div class="settingrow"><span>Keluar dari akun</span><button class="secondary" id="logoutBtn" type="button">Logout</button></div>
+    <p class="note">Logout akan mengakhiri sesi akun PRM di BlockyBlast.</p>
+  </div>
+</section>
+
+<section class="screen" id="exchangeScreen">
+  <div class="gamehead game-toolbar exchange-toolbar"><button class="iconbtn header-home" id="exchangeHomeBtn" aria-label="Kembali ke lobby" title="Kembali ke lobby">⌂</button><h2 class="exchange-title">Penukaran</h2><span aria-hidden="true"></span></div>
+  <div class="card exchange-summary">
+    <div class="balance-box"><small>🪙 SALDO KOIN</small><strong id="exchangeCoinBalance">0</strong></div>
+    <div class="balance-box"><small>💎 SALDO DIAMOND</small><strong id="diamondBalance">0</strong></div>
+  </div>
+  <div class="exchange-options" id="exchangeOptions">
+    <div class="exchange-option"><div class="rate"><strong>1.000 🪙 → 50 💎</strong><small>Penukaran 1</small></div><button class="primary" data-cost="1000" data-diamonds="50">Tukar</button></div>
+    <div class="exchange-option"><div class="rate"><strong>5.000 🪙 → 300 💎</strong><small>Penukaran 2</small></div><button class="primary" data-cost="5000" data-diamonds="300">Tukar</button></div>
+    <div class="exchange-option"><div class="rate"><strong>10.000 🪙 → 750 💎</strong><small>Penukaran 3</small></div><button class="primary" data-cost="10000" data-diamonds="750">Tukar</button></div>
+    <div class="exchange-option"><div class="rate"><strong>20.000 🪙 → 2.000 💎</strong><small>Penukaran 4</small></div><button class="primary" data-cost="20000" data-diamonds="2000">Tukar</button></div>
+    <div class="exchange-option"><div class="rate"><strong>50.000 🪙 → 5.000 💎</strong><small>Penukaran 5</small></div><button class="primary" data-cost="50000" data-diamonds="5000">Tukar</button></div>
+  </div>
+  <p class="exchange-status" id="exchangeStatus" role="status" aria-live="polite">Koin didapatkan dari penghancuran layer.</p>
+</section>
+</main>
+
+<div class="overlay" id="gameOver"><div class="dialog"><div style="font-size:48px">🏁</div><h2>Permainan Selesai</h2><p>Skor kamu: <strong id="finalScore">0</strong></p><p id="newRecord" hidden>🎉 High score baru!</p><button class="primary" id="playAgain" style="width:100%;margin-bottom:10px">Main Lagi</button><button class="secondary" id="gameMenu" style="width:100%">Kembali ke Menu</button></div></div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const screens = ['loginScreen','homeScreen','gameScreen','settingsScreen','exchangeScreen'];
+const firebaseConfig = {apiKey:'AIzaSyAXQMFgzDyDTpIzcQTiCyDtSGJrmplm47A',authDomain:'server-fhs.firebaseapp.com',databaseURL:'https://server-fhs-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'server-fhs',storageBucket:'server-fhs.firebasestorage.app',messagingSenderId:'914463990421',appId:'1:914463990421:web:787bdf227136ffb7e1319c',measurementId:'G-LPETHGY0L3'};
+if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), database=firebase.database();
+let currentUser=null, memberKey=null, memberName='', prmDiamonds=0, cloudReady=false, walletSaveQueue=Promise.resolve();
+const authPersistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+function normalizeName(v){return String(v||'').trim().normalize('NFKC').toLocaleLowerCase('id-ID')}
+function authEmail(v){const part=normalizeName(v).replace(/[^a-z0-9._-]+/g,'_').replace(/_+/g,'_').replace(/\.{2,}/g,'.').replace(/^[._-]+|[._-]+$/g,'');return part&&part.length<=64?part+'@ruangmabar.rm':null}
+function showLoginError(msg){$('loginError').textContent=msg}
+function playerRef(){if(!currentUser)throw new Error('Sesi akun belum aktif.');return database.ref('arcade/blockyBlast/'+currentUser.uid)}
+async function loadPlayerData(){const snap=await playerRef().once('value');const d=snap.val()||{};coins=Math.max(0,Number(d.coins||0));score=0;best=Math.max(0,Number(d.highScore||0));$('score').textContent='0';localStorage.setItem('bb-best',String(best));updateStats();cloudReady=true;savePlayerData()}
+function savePlayerData(){if(!currentUser||!cloudReady)return Promise.resolve();const data={coins:Math.max(0,Math.floor(coins)),score:Math.max(0,Math.floor(score)),highScore:Math.max(0,Math.floor(best)),updatedAt:firebase.database.ServerValue.TIMESTAMP,playerName:memberName};walletSaveQueue=walletSaveQueue.then(()=>playerRef().update(data)).catch(err=>{console.error('Gagal menyimpan progres BlockyBlast',err);$('hint').textContent='Gagal menyimpan data. Periksa koneksi internet.';});return walletSaveQueue}
+function updateAccountUI(){$('lobbyAccountName').textContent=memberName||'-';$('lobbyCoinBalance').textContent=coins.toLocaleString('id-ID')}
+async function resolveMember(uid){const snap=await database.ref('members').once('value');const all=snap.val()||{};const found=Object.entries(all).find(([key,m])=>m&&m.authUid===uid);if(!found)throw new Error('Akun Firebase ini belum terhubung dengan data member PRM. Login melalui PRM terlebih dahulu atau hubungi admin.');memberKey=found[0];const m=found[1];memberName=m.username||m.nama||m.userName||m.name||'Player';return m}
+async function activateGameAccount(user){currentUser=user;cloudReady=false;const m=await resolveMember(user.uid);prmDiamonds=Math.max(0,Number(m.diamond||0));await loadPlayerData();updateAccountUI();show('homeScreen')}
+async function logoutGame(){cloudReady=false;currentUser=null;memberKey=null;memberName='';prmDiamonds=0;await auth.signOut();show('loginScreen');$('loginPassword').value='';showLoginError('')}
+auth.onAuthStateChanged(async user=>{if(user){try{await activateGameAccount(user)}catch(err){console.error(err);show('loginScreen');showLoginError(err.message||'Gagal memuat akun PRM.');}}else{currentUser=null;memberKey=null;memberName='';cloudReady=false;show('loginScreen')}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const username=$('loginUsername').value.trim(),password=$('loginPassword').value;if(!username)return showLoginError('Masukkan username PRM.');if(password.length<8)return showLoginError('Password minimal 8 karakter.');const email=authEmail(username);if(!email)return showLoginError('Format username tidak valid.');$('loginSubmit').disabled=true;$('loginSubmit').textContent='Menghubungkan...';showLoginError('');try{await authPersistenceReady;await auth.signInWithEmailAndPassword(email,password);}catch(err){const map={'auth/invalid-credential':'Username atau password salah.','auth/user-not-found':'Akun PRM tidak ditemukan.','auth/wrong-password':'Password salah.','auth/too-many-requests':'Terlalu banyak percobaan. Coba lagi nanti.','auth/network-request-failed':'Koneksi internet bermasalah.','auth/operation-not-allowed':'Login Email/Password belum aktif di Firebase.'};showLoginError(map[err.code]||'Login gagal: '+(err.message||err.code));}finally{$('loginSubmit').disabled=false;$('loginSubmit').textContent='Masuk';}});
+const COLORS = ['#62d7bf','#6fa8ff','#ffbd69','#c28cff','#ff8297','#e8d96b'];
+const SHAPES = [
+ [[0,0]], [[0,0],[0,1]], [[0,0],[1,0]], [[0,0],[0,1],[0,2]], [[0,0],[1,0],[2,0]],
+ [[0,0],[0,1],[0,2],[0,3]], [[0,0],[1,0],[2,0],[3,0]],
+ [[0,0],[0,1],[1,0],[1,1]], [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],
+ [[0,0],[1,0],[2,0],[2,1]], [[0,1],[1,1],[2,0],[2,1]], [[0,0],[1,0],[1,1],[2,1]],
+ [[0,1],[1,0],[1,1],[2,0]], [[0,0],[0,1],[1,1],[1,2]],
+ [[0,1],[1,0],[1,1],[1,2],[2,1]], [[0,0],[0,1],[0,2],[1,1],[2,1]],
+ [[0,0],[1,0],[2,0],[2,1],[2,2]], [[0,0],[0,1],[0,2],[1,0],[2,0]],
+ [[0,0],[0,1],[1,1],[2,1],[2,2]], [[0,1],[1,1],[2,0],[2,1],[2,2]],
+ [[0,0],[1,0],[2,0],[3,0],[4,0]], [[0,0],[0,1],[0,2],[0,3],[0,4]],
+ [[0,0],[1,0],[2,0],[3,0],[3,1],[3,2]],
+ [[0,0],[0,1],[0,2],[1,2],[2,2],[2,3]],
+ [[0,0],[0,1],[0,2],[1,0],[2,0],[2,1],[2,2]],
+ [[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3]],
+ [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]]
+];
+let grid, score=0, best=Number(localStorage.getItem('bb-best')||0), pieces=[], last=0, colorMode=0;
+let coins=0;
+let diamonds=0;
+let soundOn=localStorage.getItem('bb-sound')!=='off';
+let audioContext=null;
+function playSound(kind){if(!soundOn)return;const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;try{audioContext??=new AudioCtx();if(audioContext.state==='suspended')audioContext.resume();const now=audioContext.currentTime;const clear=kind==='clear';const duration=clear?.34:.13;const master=audioContext.createGain();master.gain.setValueAtTime(clear?.34:.24,now);master.gain.exponentialRampToValueAtTime(.001,now+duration);master.connect(audioContext.destination);const tones=clear?[{from:520,to:980,type:'triangle',level:.8},{from:760,to:1320,type:'sine',level:.55},{from:260,to:420,type:'square',level:.22}]:[{from:430,to:245,type:'triangle',level:.9},{from:650,to:390,type:'sine',level:.35}];for(const tone of tones){const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=tone.type;osc.frequency.setValueAtTime(tone.from,now);osc.frequency.exponentialRampToValueAtTime(tone.to,now+duration);gain.gain.setValueAtTime(tone.level,now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+duration)}}catch(error){/* Efek suara tidak boleh mengganggu jalannya permainan. */}}
+const boardEl=$('board'), piecesEl=$('pieces');
+function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id));}
+function openExchange(){updateStats();$('exchangeStatus').textContent='Koin didapatkan dari penghancuran layer.';show('exchangeScreen');}
+function updateStats(){ $('score').textContent=score; $('best').textContent=best; $('coinBalance').textContent=coins.toLocaleString('id-ID'); $('exchangeCoinBalance').textContent=coins.toLocaleString('id-ID'); $('diamondBalance').textContent=prmDiamonds.toLocaleString('id-ID');updateAccountUI(); document.querySelectorAll('#exchangeOptions button[data-cost]').forEach(button=>{button.disabled=coins<Number(button.dataset.cost)}); }
+function saveWallet(){return savePlayerData()}
+async function exchangeCoins(cost,reward){if(!currentUser||!memberKey)return $('exchangeStatus').textContent='Login PRM terlebih dahulu.';if(coins<cost)return $('exchangeStatus').textContent='Koin kamu belum cukup untuk penukaran ini.';const buttons=[...document.querySelectorAll('#exchangeOptions button[data-cost]')];buttons.forEach(b=>b.disabled=true);$('exchangeStatus').textContent='Memproses penukaran...';try{const wallet=playerRef();const debit=await wallet.child('coins').transaction(v=>{const balance=Math.max(0,Number(v||0));return balance>=cost?balance-cost:undefined;});if(!debit.committed)throw new Error('Saldo koin berubah atau tidak mencukupi.');coins=Math.max(0,Number(debit.snapshot.val()||0));try{const credit=await database.ref('members/'+memberKey+'/diamond').transaction(v=>Math.max(0,Number(v||0))+reward);if(!credit.committed)throw new Error('Diamond PRM gagal diperbarui.');prmDiamonds=Math.max(0,Number(credit.snapshot.val()||0));await wallet.update({score:Math.max(0,Math.floor(score)),highScore:Math.max(0,Math.floor(best)),updatedAt:firebase.database.ServerValue.TIMESTAMP,playerName:memberName});$('exchangeStatus').textContent=`Berhasil! ${cost.toLocaleString('id-ID')} koin berkurang dan ${reward.toLocaleString('id-ID')} diamond masuk ke PRM.`;}catch(creditError){await wallet.child('coins').transaction(v=>Math.max(0,Number(v||0))+cost);coins+=cost;throw creditError;}updateStats();}catch(err){console.error('Penukaran gagal:',err);$('exchangeStatus').textContent='Penukaran gagal: '+(err.message||'Periksa koneksi dan coba lagi.');}finally{updateStats()}}
+function showLayerBonus(layers,bonus){const labels=['','Good','Amazing','Perfect','Excellent','Super Blast'];const colors=['','#20b85a','#258bd8','#9254df','#e58a27','#e34d79'];const pop=document.createElement('div');pop.className='layer-pop';pop.style.setProperty('--pop-color',colors[Math.min(layers,5)]);pop.style.setProperty('--pop-number-color','#fff');pop.setAttribute('role','status');pop.setAttribute('aria-live','polite');const title=document.createElement('strong');title.textContent=labels[Math.min(layers,5)];const points=document.createElement('span');points.textContent='+'+bonus;pop.append(title,points);boardEl.querySelector('.layer-pop')?.remove();boardEl.append(pop);setTimeout(()=>pop.remove(),1400)}
+function renderBoard(){
+ boardEl.innerHTML='';
+ for(let r=0;r<9;r++) for(let c=0;c<9;c++){
+  const cell=document.createElement('button'); cell.type='button'; cell.className='cell'+(grid[r][c]?' filled':''); cell.setAttribute('role','gridcell'); cell.setAttribute('aria-label',`Baris ${r+1}, kolom ${c+1}`);
+  if(grid[r][c]) cell.style.setProperty('--c',grid[r][c]);
+  boardEl.append(cell);
+ }
+}
+function createPiece(){
+ const maxBlocks=4+Math.min(5,Math.floor(score/10000));
+ const pool=SHAPES.filter(s=>s.length<=maxBlocks);
+ const shape=pool[Math.floor(Math.random()*pool.length)];
+ return {shape:shape.map(([r,c])=>[r,c]),color:COLORS[Math.floor(Math.random()*COLORS.length)]};
+}
+function renderPieces(){
+ piecesEl.innerHTML='';
+ pieces.forEach((p,i)=>{
+  const btn=document.createElement('button');btn.className='piece-slot';btn.disabled=!p;btn.type='button';btn.setAttribute('aria-label',`Seret blok ${i+1}`);
+  if(p){const maxR=Math.max(...p.shape.map(x=>x[0]))+1,maxC=Math.max(...p.shape.map(x=>x[1]))+1;const wrap=document.createElement('span');wrap.className='piece';wrap.style.gridTemplateColumns=`repeat(${maxC},auto)`;wrap.style.setProperty('--piece-color',p.color);
+   for(let r=0;r<maxR;r++)for(let c=0;c<maxC;c++){const dot=document.createElement('i');dot.className='piece-dot';dot.style.visibility=p.shape.some(([a,b])=>a===r&&b===c)?'visible':'hidden';wrap.append(dot)}
+   btn.append(wrap);btn.addEventListener('pointerdown',e=>beginDrag(e,i));
+  } piecesEl.append(btn);
+ });
+}
+function canPlace(shape,r,c){return shape.every(([dr,dc])=>r+dr<9&&c+dc<9&&!grid[r+dr][c+dc]);}
+function placeAt(r,c){
+ if(dragIndex<0||!pieces[dragIndex])return false;
+ const p=pieces[dragIndex];if(!canPlace(p.shape,r,c))return false;
+ playSound('place');
+ p.shape.forEach(([dr,dc])=>grid[r+dr][c+dc]=p.color);
+ pieces[dragIndex]=createPiece();dragIndex=-1;
+ let clearRows=[],clearCols=[];
+ for(let y=0;y<9;y++)if(grid[y].every(Boolean))clearRows.push(y);
+ for(let x=0;x<9;x++)if(grid.every(row=>row[x]))clearCols.push(x);
+ const layers=clearRows.length+clearCols.length;let bonus=0;
+ if(layers){
+  playSound('clear');
+  const cleared=new Set();clearRows.forEach(y=>{for(let x=0;x<9;x++)cleared.add(`${y},${x}`)});clearCols.forEach(x=>{for(let y=0;y<9;y++)cleared.add(`${y},${x}`)});
+  cleared.forEach(key=>{const [y,x]=key.split(',').map(Number);grid[y][x]=0});
+  bonus=layers*450;
+  score+=bonus;
+  coins+=layers*20;
+  saveWallet();
+ }
+ updateStats();savePlayerData();renderBoard();renderPieces();if(layers)showLayerBonus(layers,bonus);if(!layers)$('hint').textContent='Blok berhasil ditempatkan. Seret blok berikutnya.';
+ if(!pieces.some(piece=>piece&&hasAnyMove(piece)))endGame();
+ return true;
+}
+let dragIndex=-1, floating=null, dragShape=null, hoverCell=null, pointerId=null, dragAnchorR=0, dragAnchorC=0;
+function beginDrag(e,index){
+ if(!pieces[index])return;e.preventDefault();dragIndex=index;pointerId=e.pointerId;dragShape=pieces[index];
+ const maxR=Math.max(...dragShape.shape.map(x=>x[0]))+1,maxC=Math.max(...dragShape.shape.map(x=>x[1]))+1;
+ dragAnchorR=Math.floor(maxR/2);dragAnchorC=Math.floor(maxC/2);
+ floating=document.createElement('span');floating.className='floating-piece';floating.style.left='0px';floating.style.top='0px';floating.style.gridTemplateColumns=`repeat(${maxC},var(--drag-cell-width))`;floating.style.setProperty('--piece-color',dragShape.color);
+ for(let r=0;r<maxR;r++)for(let c=0;c<maxC;c++){const dot=document.createElement('i');dot.className='piece-dot';dot.style.visibility=dragShape.shape.some(([a,b])=>a===r&&b===c)?'visible':'hidden';floating.append(dot)}
+ document.body.append(floating);moveFloating(e.clientX,e.clientY);
+ document.addEventListener('pointermove',onDragMove,{passive:false});document.addEventListener('pointerup',finishDrag,{once:true});document.addEventListener('pointercancel',cancelDrag,{once:true});
+}
+function moveFloating(x,y){if(!floating)return;const first=boardEl.children[0];if(first){const rect=first.getBoundingClientRect(),style=getComputedStyle(boardEl),gapX=parseFloat(style.columnGap)||0,gapY=parseFloat(style.rowGap)||0,stepX=rect.width+gapX,stepY=rect.height+gapY;floating.style.setProperty('--drag-cell-width',rect.width+'px');floating.style.setProperty('--drag-cell-height',rect.height+'px');floating.style.setProperty('--drag-anchor-x',(dragAnchorC*stepX+rect.width/2)+'px');floating.style.setProperty('--drag-anchor-y',(dragAnchorR*stepY+rect.height/2)+'px');floating.style.columnGap=gapX+'px';floating.style.rowGap=gapY+'px'}floating.style.setProperty('--drag-x',x+'px');floating.style.setProperty('--drag-y',y+'px')}
+function getGridTarget(x,y){if(!boardEl.children.length)return null;const first=boardEl.children[0].getBoundingClientRect(),last=boardEl.children[80].getBoundingClientRect(),style=getComputedStyle(boardEl),gapX=parseFloat(style.columnGap)||0,gapY=parseFloat(style.rowGap)||0,stepX=first.width+gapX,stepY=first.height+gapY;if(x<first.left||x>last.right||y<first.top||y>last.bottom)return null;const c=Math.min(8,Math.max(0,Math.floor((x-first.left)/stepX))),r=Math.min(8,Math.max(0,Math.floor((y-first.top)/stepY)));return {r,c,cell:boardEl.children[r*9+c]}}
+function getPlacementOrigin(x,y){const target=getGridTarget(x,y);return target?{r:target.r-dragAnchorR,c:target.c-dragAnchorC,cell:target.cell}:null}
+function clearHover(){boardEl.querySelectorAll('.preview-good,.preview-bad,.hint,.invalid').forEach(cell=>cell.classList.remove('preview-good','preview-bad','hint','invalid'));hoverCell=null;if(floating)floating.classList.remove('invalid')}
+function onDragMove(e){if(dragIndex<0)return;e.preventDefault();moveFloating(e.clientX,e.clientY);clearHover();const origin=getPlacementOrigin(e.clientX,e.clientY);if(origin){const valid=origin.r>=0&&origin.c>=0&&canPlace(dragShape.shape,origin.r,origin.c);floating.classList.toggle('invalid',!valid);dragShape.shape.forEach(([dr,dc])=>{const rr=origin.r+dr,cc=origin.c+dc;if(rr>=0&&rr<9&&cc>=0&&cc<9){const preview=boardEl.children[rr*9+cc];preview.classList.add(valid?'preview-good':'preview-bad')}});hoverCell=origin.cell}}
+function finishDrag(e){if(dragIndex<0)return;moveFloating(e.clientX,e.clientY);const origin=getPlacementOrigin(e.clientX,e.clientY);let placed=false;if(origin)placed=placeAt(origin.r,origin.c);if(!placed){$('hint').textContent='Blok dikembalikan. Lepaskan di area papan yang kosong dan sesuai.';dragIndex=-1}cleanupDrag()}
+function cancelDrag(){if(dragIndex>=0)dragIndex=-1;cleanupDrag()}
+function cleanupDrag(){clearHover();if(floating){floating.remove();floating=null}dragShape=null;pointerId=null;document.removeEventListener('pointermove',onDragMove);}
+function hasAnyMove(p){for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(canPlace(p.shape,r,c))return true;return false;}
+function startGame(){
+ grid=Array.from({length:9},()=>Array(9).fill(0));score=0;dragIndex=-1;pieces=[createPiece(),createPiece(),createPiece()];
+ $('hint').textContent='Seret blok dari bawah ke papan, lalu lepaskan di posisi yang cocok.';updateStats();savePlayerData();renderBoard();renderPieces();$('gameOver').classList.remove('show');show('gameScreen');
+}
+function endGame(){
+ last=score;const isRecord=score>best;if(isRecord){best=score;localStorage.setItem('bb-best',String(best));}savePlayerData();
+ $('finalScore').textContent=score;$('newRecord').hidden=!isRecord;updateStats();$('gameOver').classList.add('show');
+}
+$('startBtn').addEventListener('click',startGame);$('playAgain').addEventListener('click',startGame);
+$('settingsBtn').addEventListener('click',()=>show('settingsScreen'));$('exchangeBtn').addEventListener('click',openExchange);$('gameHomeBtn').addEventListener('click',()=>show('homeScreen'));$('exchangeHomeBtn').addEventListener('click',()=>show('homeScreen'));document.querySelectorAll('#exchangeOptions button[data-cost]').forEach(button=>button.addEventListener('click',()=>exchangeCoins(Number(button.dataset.cost),Number(button.dataset.diamonds))));$('logoutBtn').addEventListener('click',logoutGame);
+$('gameMenu').addEventListener('click',()=>{$('gameOver').classList.remove('show');show('homeScreen')});
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('homeScreen')));
+$('soundSetting').value=soundOn?'on':'off';$('soundSetting').addEventListener('change',e=>{soundOn=e.target.value==='on';localStorage.setItem('bb-sound',soundOn?'on':'off')});
+updateStats();
+})();
+</script>
+</body>
+</html>
