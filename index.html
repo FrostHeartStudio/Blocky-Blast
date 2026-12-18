@@ -18,6 +18,7 @@ header{display:flex;align-items:center;justify-content:flex-end;min-height:42px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#fff;border:1px solid #e4ece6;border-radius:12px;padding:7px;text-align:center;box-shadow:0 3px 10px #294a3508}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:clamp(22px,6vw,28px);line-height:1.08;font-weight:900;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:#2eaa67}
 .gamehead{display:flex;align-items:center;justify-content:space-between;gap:10px}.gamehead h2{margin:0;font-size:20px}.game-toolbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.game-toolbar h2{text-align:center;white-space:nowrap}.game-logo{font-size:clamp(22px,6vw,28px);font-weight:950;letter-spacing:-.9px;color:#263c31;text-shadow:0 2px 0 #d9f3e3}.game-logo span{color:#28b96a}.game-home{justify-self:end;width:44px;height:44px;padding:8px;font-size:23px;color:#269b5b}.setting-toolbar,.exchange-toolbar{grid-template-columns:44px minmax(0,1fr) 44px}.header-home{justify-self:start;width:44px;height:44px;padding:8px;font-size:23px;color:#269b5b}.setting-title{color:#28b96a}.exchange-title{color:#258bd8}.exchange-toolbar>span{min-width:44px}.coin-pill{display:inline-flex;align-items:center;justify-self:start;gap:6px;min-height:42px;padding:7px 12px;background:#fff;border:1px solid #e0e9e2;border-radius:14px;color:#8a6414;font-weight:850;box-shadow:0 3px 10px #294a3508;font-variant-numeric:tabular-nums}.coin-pill strong{color:#a87912}.exchange-shortcut{justify-self:end;min-width:44px;min-height:44px;padding:8px;font-size:21px;color:#269b5b}.exchange-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.balance-box{background:#f4f8f5;border:1px solid #e0e9e2;border-radius:14px;padding:12px;text-align:center}.balance-box small{display:block;color:var(--muted);font-size:12px}.balance-box strong{display:block;margin-top:4px;font-size:clamp(21px,5vw,27px);font-weight:900;font-variant-numeric:tabular-nums}.exchange-options{display:grid;gap:10px}.exchange-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:#fff;border:1px solid #e0e9e2;border-radius:15px;box-shadow:0 3px 10px #294a3508}.exchange-option .rate{display:flex;flex-direction:column;gap:3px}.exchange-option .rate strong{font-size:16px}.exchange-option .rate small{color:var(--muted);font-size:12px}.exchange-option button{min-width:108px;min-height:42px;padding:9px 12px}.exchange-option button:disabled{opacity:.45;cursor:not-allowed}.exchange-status{min-height:22px;margin:0;text-align:center;color:#269b5b;font-size:13px;font-weight:700}.board{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:3px;padding:6px;background:#fff;border:1px solid #dce7df;border-radius:14px;box-shadow:0 8px 24px #294a350d;touch-action:none}
 .cell{appearance:none;border:1px solid #e3ebe5;background:#f4f7f5;border-radius:4px;min-width:0;min-height:0;padding:0;transition:background .08s,border-color .08s}.cell.filled{background:var(--c,#62d7bf);border:1px solid color-mix(in srgb,var(--c,#62d7bf),#718078 20%);box-shadow:none}.cell.hint{outline:1px solid #39c878;outline-offset:-1px;background:#dff8e9}.cell.invalid{background:#ffe0e4;border-color:#e9a0a9}.cell.preview-good{background:#dff8e9!important;border:1px solid #39c878!important;outline:1px solid #39c878;outline-offset:-1px}.cell.preview-bad{background:#ffe0e4!important;border:1px solid #e9a0a9!important;outline:1px solid #e9a0a9;outline-offset:-1px}
+.cell.clearing{position:relative;z-index:2;isolation:isolate;will-change:transform,opacity;animation:layer-clear-burst 520ms cubic-bezier(.22,.61,.36,1) both;pointer-events:none}.cell.clearing::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff 0%,color-mix(in srgb,var(--c,#62d7bf),#fff 38%) 34%,transparent 76%);opacity:0;transform:scale(.72);animation:layer-clear-glint 520ms ease-out both}@keyframes layer-clear-burst{0%{transform:scale(1);opacity:1}24%{transform:scale(1.055);opacity:1}62%{transform:scale(.9);opacity:.92}100%{transform:scale(.22);opacity:0}}@keyframes layer-clear-glint{0%,12%{opacity:0;transform:scale(.72)}30%{opacity:.9;transform:scale(1.08)}58%{opacity:.48;transform:scale(1.18)}100%{opacity:0;transform:scale(1.32)}}@media(prefers-reduced-motion:reduce){.cell.clearing,.cell.clearing::after{animation-duration:160ms}}
 .pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}.piece-slot{height:105px;display:grid;place-items:center;background:#fff;border:1px solid #e0e9e2;border-radius:14px;cursor:grab;touch-action:none;box-shadow:0 4px 12px #294a3509}.piece-slot:active{background:#e6f9ed;border-color:#39c878;cursor:grabbing}.piece-slot.selected{border:1px solid #39c878;background:#eaf9ef}.piece{display:grid;gap:3px;justify-content:center;align-content:center;pointer-events:none}.piece-dot{width:clamp(13px,4vw,19px);aspect-ratio:1;border-radius:3px;background:var(--piece-color,#69cfa0);border:1px solid color-mix(in srgb,var(--piece-color,#69cfa0),#718078 18%)}.piece-slot:disabled{opacity:.22;cursor:default}
 .floating-piece{position:fixed;z-index:20;pointer-events:none;opacity:.94;filter:drop-shadow(0 5px 6px #203b2b30);transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) translate(calc(-1 * var(--drag-anchor-x,0px)),calc(-1 * var(--drag-anchor-y,0px)));display:grid;justify-content:center;align-content:center;will-change:transform;contain:layout style}.floating-piece .piece-dot{width:var(--drag-cell-width,clamp(18px,5vw,24px));height:var(--drag-cell-height,var(--drag-cell-width,clamp(18px,5vw,24px)));border-radius:4px}.floating-piece.invalid{opacity:.42;filter:brightness(.68) saturate(.65) drop-shadow(0 4px 5px #203b2b24)}.layer-pop{position:absolute;left:50%;top:50%;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:132px;padding:13px 22px;background:transparent;border:0;border-radius:0;color:inherit;text-align:center;box-shadow:none;pointer-events:none;transform:translate(-50%,-50%);animation:layer-pop-in 1.35s ease both}.layer-pop strong{font-size:clamp(25px,6vw,33px);line-height:1.05;font-weight:950;letter-spacing:.2px;color:var(--pop-color,#20a85b);-webkit-text-stroke:.55px #173b2b;text-shadow:0 1px 2px #173b2b80}.layer-pop span{font-size:clamp(21px,5vw,26px);line-height:1.1;font-weight:950;font-variant-numeric:tabular-nums;color:var(--pop-number-color,#fff);-webkit-text-stroke:.55px #173b2b;text-shadow:0 1px 2px #173b2b80}@keyframes layer-pop-in{0%{opacity:0;scale:.72}12%,72%{opacity:1;scale:1}100%{opacity:0;scale:1.04}}.hinttext{text-align:center;color:var(--muted);font-size:13px;margin:0;min-height:20px}.overlay{position:fixed;inset:0;background:#20372a55;display:none;place-items:center;padding:20px;z-index:25}.overlay.show{display:grid}.dialog{width:min(100%,360px);text-align:center;background:#fff;border:1px solid #dce8df;border-radius:22px;padding:24px;box-shadow:0 20px 50px #1c3c2940}.dialog h2{margin-top:0}.dialog p{color:var(--muted)}
 .settingrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e5ece7}.settingrow:last-child{border:0}select{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}.note{color:var(--muted);font-size:12px;line-height:1.5}
@@ -35,6 +36,10 @@ header{display:flex;align-items:center;justify-content:flex-end;min-height:42px}
 .login-field input{min-height:50px;border-radius:13px;background:#fbfdfb}
 #loginSubmit{min-height:48px;margin-top:4px}
 .login-error{margin:8px 0 4px;min-height:18px}
+#homeScreen{position:relative}
+#homeScreen .lobby-highscore{position:absolute;top:0;right:0;display:grid;justify-items:end;gap:2px;padding:7px 10px;background:#ffffffd9;border:1px solid #e0e9e2;border-radius:12px;box-shadow:0 3px 10px #294a3508;font-variant-numeric:tabular-nums}
+#homeScreen .lobby-highscore small{font-size:9px;line-height:1.1;color:var(--muted);font-weight:800;letter-spacing:.35px}
+#homeScreen .lobby-highscore strong{font-size:15px;line-height:1.2;color:#2eaa67;font-weight:950}
 #homeScreen>.account-card{width:max-content;max-width:min(100%,210px);min-width:0;justify-self:start;align-self:flex-start;padding:10px 13px;gap:3px}
 #homeScreen .account-heading{display:block;color:var(--muted);font-size:11px;font-weight:750;line-height:1.25}
 #homeScreen .lobby-account-name{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;line-height:1.35;font-size:14px}
@@ -62,6 +67,7 @@ header{display:flex;align-items:center;justify-content:flex-end;min-height:42px}
   </div>
 </section>
 <section class="screen" id="homeScreen">
+  <div class="lobby-highscore" aria-label="High score"><small>HIGH SCORE</small><strong id="lobbyHighScore">0</strong></div>
   <div class="account-card"><div class="account-heading">Akun Blocky Blast</div><div class="lobby-account-name" id="lobbyAccountName">-</div><div class="lobby-account-coins"><span class="lobby-coin-icon" aria-hidden="true">🪙</span><span>Koin</span><strong id="lobbyCoinBalance">0</strong></div></div>
   <div class="hero">
     <h1>Blocky<span> Blast</span></h1>
@@ -123,9 +129,9 @@ function normalizeName(v){return String(v||'').trim().normalize('NFKC').toLocale
 function authEmail(v){const part=normalizeName(v).replace(/[^a-z0-9._-]+/g,'_').replace(/_+/g,'_').replace(/\.{2,}/g,'.').replace(/^[._-]+|[._-]+$/g,'');return part&&part.length<=64?part+'@ruangmabar.rm':null}
 function showLoginError(msg){$('loginError').textContent=msg}
 function playerRef(){if(!currentUser)throw new Error('Sesi akun belum aktif.');return database.ref('arcade/blockyBlast/'+currentUser.uid)}
-async function loadPlayerData(){const snap=await playerRef().once('value');const d=snap.val()||{};coins=Math.max(0,Number(d.coins||0));score=0;best=Math.max(0,Number(d.highScore||0));$('score').textContent='0';localStorage.setItem('bb-best',String(best));updateStats();cloudReady=true;savePlayerData()}
-function savePlayerData(){if(!currentUser||!cloudReady)return Promise.resolve();const data={coins:Math.max(0,Math.floor(coins)),score:Math.max(0,Math.floor(score)),highScore:Math.max(0,Math.floor(best)),updatedAt:firebase.database.ServerValue.TIMESTAMP,playerName:memberName};walletSaveQueue=walletSaveQueue.then(()=>playerRef().update(data)).catch(err=>{console.error('Gagal menyimpan progres BlockyBlast',err);$('hint').textContent='Gagal menyimpan data. Periksa koneksi internet.';});return walletSaveQueue}
-function updateAccountUI(){$('lobbyAccountName').textContent=memberName||'-';$('lobbyCoinBalance').textContent=coins.toLocaleString('id-ID')}
+async function loadPlayerData(){const snap=await playerRef().once('value');const d=snap.val()||{};coins=Math.max(0,Number(d.coins||0));score=0;const cloudBest=Math.max(0,Number(d.highScore||0));const accountBest=Math.max(0,Number(localStorage.getItem('bb-best:'+currentUser.uid)||0));const legacyBest=Math.max(0,Number(localStorage.getItem('bb-best')||0));best=Math.max(cloudBest,accountBest,legacyBest);$('score').textContent='0';localStorage.setItem('bb-best:'+currentUser.uid,String(best));localStorage.setItem('bb-best',String(best));updateStats();cloudReady=true;await savePlayerData()}
+function savePlayerData(){if(!currentUser||!cloudReady)return Promise.resolve();const data={coins:Math.max(0,Math.floor(coins)),score:Math.max(0,Math.floor(score)),updatedAt:firebase.database.ServerValue.TIMESTAMP,playerName:memberName};walletSaveQueue=walletSaveQueue.then(async()=>{const ref=playerRef();await ref.update(data);const result=await ref.child('highScore').transaction(v=>Math.max(0,Number(v||0),Math.floor(best)));best=Math.max(best,Number(result.snapshot.val()||0));localStorage.setItem('bb-best:'+currentUser.uid,String(best));localStorage.setItem('bb-best',String(best));updateStats()}).catch(err=>{console.error('Gagal menyimpan progres BlockyBlast',err);const hint=$('hint');if(hint)hint.textContent='Gagal menyimpan data. Periksa koneksi internet.';});return walletSaveQueue}
+function updateAccountUI(){$('lobbyAccountName').textContent=memberName||'-';$('lobbyCoinBalance').textContent=coins.toLocaleString('id-ID');const lobbyBest=$('lobbyHighScore');if(lobbyBest)lobbyBest.textContent=best.toLocaleString('id-ID')}
 async function resolveMember(uid){const snap=await database.ref('members').once('value');const all=snap.val()||{};const found=Object.entries(all).find(([key,m])=>m&&m.authUid===uid);if(!found)throw new Error('Akun Firebase ini belum terhubung dengan data member PRM. Login melalui PRM terlebih dahulu atau hubungi admin.');memberKey=found[0];const m=found[1];memberName=m.username||m.nama||m.userName||m.name||'Player';return m}
 async function activateGameAccount(user){currentUser=user;cloudReady=false;const m=await resolveMember(user.uid);prmDiamonds=Math.max(0,Number(m.diamond||0));await loadPlayerData();updateAccountUI();show('homeScreen')}
 async function logoutGame(){cloudReady=false;currentUser=null;memberKey=null;memberName='';prmDiamonds=0;await auth.signOut();show('loginScreen');$('loginPassword').value='';showLoginError('')}
@@ -152,8 +158,13 @@ let grid, score=0, best=Number(localStorage.getItem('bb-best')||0), pieces=[], l
 let coins=0;
 let diamonds=0;
 let soundOn=localStorage.getItem('bb-sound')!=='off';
-let audioContext=null;
-function playSound(kind){if(!soundOn)return;const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;try{audioContext??=new AudioCtx();if(audioContext.state==='suspended')audioContext.resume();const now=audioContext.currentTime;const clear=kind==='clear';const duration=clear?.34:.13;const master=audioContext.createGain();master.gain.setValueAtTime(clear?.34:.24,now);master.gain.exponentialRampToValueAtTime(.001,now+duration);master.connect(audioContext.destination);const tones=clear?[{from:520,to:980,type:'triangle',level:.8},{from:760,to:1320,type:'sine',level:.55},{from:260,to:420,type:'square',level:.22}]:[{from:430,to:245,type:'triangle',level:.9},{from:650,to:390,type:'sine',level:.35}];for(const tone of tones){const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=tone.type;osc.frequency.setValueAtTime(tone.from,now);osc.frequency.exponentialRampToValueAtTime(tone.to,now+duration);gain.gain.setValueAtTime(tone.level,now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+duration)}}catch(error){/* Efek suara tidak boleh mengganggu jalannya permainan. */}}
+let audioContext=null, resolvingClear=false, clearResolveToken=0;
+function playSound(kind){if(!soundOn)return;const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;try{audioContext??=new AudioCtx();if(audioContext.state==='suspended')audioContext.resume();const now=audioContext.currentTime;if(kind==='clear'){
+ // Melodi keberuntungan yang sama setiap kali layer berhasil dihancurkan.
+ const notes=[{at:0,f:659.25,d:.2,v:.22},{at:.14,f:783.99,d:.22,v:.24},{at:.29,f:987.77,d:.25,v:.25},{at:.46,f:1318.51,d:.42,v:.3},{at:.56,f:1760,d:.28,v:.12}];
+ for(const n of notes){for(const voice of [{wave:'triangle',mul:1,level:1},{wave:'sine',mul:2,level:.28}]){const osc=audioContext.createOscillator(),gain=audioContext.createGain(),start=now+n.at;osc.type=voice.wave;osc.frequency.setValueAtTime(n.f*voice.mul,start);gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,n.v*voice.level),start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+n.d);osc.connect(gain);gain.connect(audioContext.destination);osc.start(start);osc.stop(start+n.d+.02)}}
+ return;
+ }const duration=.13,master=audioContext.createGain();master.gain.setValueAtTime(.24,now);master.gain.exponentialRampToValueAtTime(.001,now+duration);master.connect(audioContext.destination);const tones=[{from:430,to:245,type:'triangle',level:.9},{from:650,to:390,type:'sine',level:.35}];for(const tone of tones){const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=tone.type;osc.frequency.setValueAtTime(tone.from,now);osc.frequency.exponentialRampToValueAtTime(tone.to,now+duration);gain.gain.setValueAtTime(tone.level,now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+duration)}}catch(error){/* Efek suara tidak boleh mengganggu jalannya permainan. */}}
 const boardEl=$('board'), piecesEl=$('pieces');
 function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id));}
 function openExchange(){updateStats();$('exchangeStatus').textContent='Koin didapatkan dari penghancuran layer.';show('exchangeScreen');}
@@ -187,31 +198,40 @@ function renderPieces(){
 }
 function canPlace(shape,r,c){return shape.every(([dr,dc])=>r+dr<9&&c+dc<9&&!grid[r+dr][c+dc]);}
 function placeAt(r,c){
- if(dragIndex<0||!pieces[dragIndex])return false;
+ if(resolvingClear||dragIndex<0||!pieces[dragIndex])return false;
  const p=pieces[dragIndex];if(!canPlace(p.shape,r,c))return false;
- playSound('place');
  p.shape.forEach(([dr,dc])=>grid[r+dr][c+dc]=p.color);
  pieces[dragIndex]=createPiece();dragIndex=-1;
  let clearRows=[],clearCols=[];
  for(let y=0;y<9;y++)if(grid[y].every(Boolean))clearRows.push(y);
  for(let x=0;x<9;x++)if(grid.every(row=>row[x]))clearCols.push(x);
- const layers=clearRows.length+clearCols.length;let bonus=0;
+ const layers=clearRows.length+clearCols.length;
  if(layers){
   playSound('clear');
-  const cleared=new Set();clearRows.forEach(y=>{for(let x=0;x<9;x++)cleared.add(`${y},${x}`)});clearCols.forEach(x=>{for(let y=0;y<9;y++)cleared.add(`${y},${x}`)});
-  cleared.forEach(key=>{const [y,x]=key.split(',').map(Number);grid[y][x]=0});
-  bonus=layers*450;
-  score+=bonus;
-  coins+=layers*20;
-  saveWallet();
+  const cleared=new Set();clearRows.forEach(y=>{for(let x=0;x<9;x++)cleared.add(y+','+x)});clearCols.forEach(x=>{for(let y=0;y<9;y++)cleared.add(y+','+x)});
+  resolvingClear=true;
+  const token=++clearResolveToken;
+  renderBoard();
+  requestAnimationFrame(()=>{if(token!==clearResolveToken)return;cleared.forEach(key=>{const [y,x]=key.split(',').map(Number);const cell=boardEl.children[y*9+x];if(cell)cell.classList.add('clearing')})});
+  const motionTime=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?180:540;
+  setTimeout(()=>{
+   if(token!==clearResolveToken)return;
+   cleared.forEach(key=>{const [y,x]=key.split(',').map(Number);grid[y][x]=0});
+   const bonus=layers*450;score+=bonus;coins+=layers*20;
+   if(score>best){best=score;localStorage.setItem('bb-best',String(best));if(currentUser)localStorage.setItem('bb-best:'+currentUser.uid,String(best));}
+   resolvingClear=false;updateStats();saveWallet();savePlayerData();renderBoard();renderPieces();showLayerBonus(layers,bonus);
+   if(!pieces.some(piece=>piece&&hasAnyMove(piece)))endGame();
+  },motionTime);
+  return true;
  }
- updateStats();savePlayerData();renderBoard();renderPieces();if(layers)showLayerBonus(layers,bonus);if(!layers)$('hint').textContent='Blok berhasil ditempatkan. Seret blok berikutnya.';
+ playSound('place');
+ updateStats();savePlayerData();renderBoard();renderPieces();$('hint').textContent='Blok berhasil ditempatkan. Seret blok berikutnya.';
  if(!pieces.some(piece=>piece&&hasAnyMove(piece)))endGame();
  return true;
 }
 let dragIndex=-1, floating=null, dragShape=null, hoverCell=null, pointerId=null, dragAnchorR=0, dragAnchorC=0;
 function beginDrag(e,index){
- if(!pieces[index])return;e.preventDefault();dragIndex=index;pointerId=e.pointerId;dragShape=pieces[index];
+ if(resolvingClear||!pieces[index])return;e.preventDefault();dragIndex=index;pointerId=e.pointerId;dragShape=pieces[index];
  const maxR=Math.max(...dragShape.shape.map(x=>x[0]))+1,maxC=Math.max(...dragShape.shape.map(x=>x[1]))+1;
  dragAnchorR=Math.floor(maxR/2);dragAnchorC=Math.floor(maxC/2);
  floating=document.createElement('span');floating.className='floating-piece';floating.style.left='0px';floating.style.top='0px';floating.style.gridTemplateColumns=`repeat(${maxC},var(--drag-cell-width))`;floating.style.setProperty('--piece-color',dragShape.color);
@@ -229,11 +249,11 @@ function cancelDrag(){if(dragIndex>=0)dragIndex=-1;cleanupDrag()}
 function cleanupDrag(){clearHover();if(floating){floating.remove();floating=null}dragShape=null;pointerId=null;document.removeEventListener('pointermove',onDragMove);}
 function hasAnyMove(p){for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(canPlace(p.shape,r,c))return true;return false;}
 function startGame(){
- grid=Array.from({length:9},()=>Array(9).fill(0));score=0;dragIndex=-1;pieces=[createPiece(),createPiece(),createPiece()];
+ clearResolveToken++;resolvingClear=false;grid=Array.from({length:9},()=>Array(9).fill(0));score=0;dragIndex=-1;pieces=[createPiece(),createPiece(),createPiece()];
  $('hint').textContent='Seret blok dari bawah ke papan, lalu lepaskan di posisi yang cocok.';updateStats();savePlayerData();renderBoard();renderPieces();$('gameOver').classList.remove('show');show('gameScreen');
 }
 function endGame(){
- last=score;const isRecord=score>best;if(isRecord){best=score;localStorage.setItem('bb-best',String(best));}savePlayerData();
+ last=score;const isRecord=score>best;if(isRecord){best=score;localStorage.setItem('bb-best',String(best));if(currentUser)localStorage.setItem('bb-best:'+currentUser.uid,String(best));}savePlayerData();
  $('finalScore').textContent=score;$('newRecord').hidden=!isRecord;updateStats();$('gameOver').classList.add('show');
 }
 $('startBtn').addEventListener('click',startGame);$('playAgain').addEventListener('click',startGame);
